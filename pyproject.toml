@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "status-timeline-reconstructor"
+version = "1.0.0"
+description = "Reconstruct longitudinal status timelines from sparse status-change events."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "openpyxl>=3.1",
+    "pyarrow>=14.0",
+]
+authors = [
+    {name = "Joao Gerd Zell de Mattos"}
+]
+
+[project.scripts]
+status-timeline-reconstruct = "status_timeline_reconstructor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["status_timeline_reconstructor*"]
