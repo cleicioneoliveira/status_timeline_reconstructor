@@ -6,6 +6,7 @@ from typing import Any
 
 import pandas as pd
 
+from .columns import normalize_columns
 from .config import DatasetConfig
 from .io_utils import read_table, validate_columns
 from .logging_utils import setup_logging
@@ -37,7 +38,7 @@ def run_reconstruction_pipeline(cfg: DatasetConfig) -> dict[str, pd.DataFrame]:
     logger.info("Input table loaded with %s rows and %s columns.", len(df), len(df.columns))
     if cfg.normalize_columns:
         original_columns = list(df.columns)
-        df.columns = [normalize_col(c) for c in df.columns]
+        df = normalize_columns(df)
         logger.info("Normalized column names. First columns before/after: %s -> %s", original_columns[:6], list(df.columns)[:6])
 
     required_cols = [cfg.id_col, cfg.datetime_col, cfg.status_col, cfg.previous_status_col, cfg.next_status_col]
